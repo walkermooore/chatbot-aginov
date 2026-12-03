@@ -5,12 +5,7 @@ from django.http import JsonResponse
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
 from django.views.decorators.csrf import ensure_csrf_cookie
-
-from nucleo_ic.service import process_file
-
-
-FAQ_PATH = settings.BASE_DIR.parent / "data" / "FAQ.csv"
-
+from chatbot.knowledge_service import process_database
 
 
 @require_POST
@@ -38,9 +33,8 @@ def messages(request):
     question = payload.get("question")
     category = payload.get("category")
 
-    result = process_file(
+    result = process_database(
         question,
-        FAQ_PATH,
         today=timezone.localdate(),
         category=category
     )
