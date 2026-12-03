@@ -3,8 +3,8 @@ import json
 from django.conf import settings
 from django.http import JsonResponse
 from django.utils import timezone
-from django.views.decorators.http import require_POST
-from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_GET, require_POST
+from django.views.decorators.csrf import ensure_csrf_cookie
 
 from nucleo_ic.service import process_file
 
@@ -12,7 +12,7 @@ from nucleo_ic.service import process_file
 FAQ_PATH = settings.BASE_DIR.parent / "data" / "FAQ.csv"
 
 
-@csrf_exempt
+
 @require_POST
 def messages(request):
     try:
@@ -56,3 +56,10 @@ def messages(request):
     content_type="application/json; charset=utf-8",
     json_dumps_params={"ensure_ascii": False}
 )
+
+@require_GET
+@ensure_csrf_cookie
+def csrf_token(request):
+    return JsonResponse(
+        {"message": "Cookie CSRF disponibilizado."}
+    )
