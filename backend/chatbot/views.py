@@ -1,11 +1,13 @@
+
 import json
 
-from django.conf import settings
 from django.http import JsonResponse
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
 from django.views.decorators.csrf import ensure_csrf_cookie
+
 from chatbot.knowledge_service import process_database
+from chatbot.demand_service import registrar_fallback
 
 
 @require_POST
@@ -33,9 +35,17 @@ def messages(request):
     question = payload.get("question")
     category = payload.get("category")
 
+    today = timezone.localdate()
+
     result = process_database(
         question,
-        today=timezone.localdate(),
+        today=today,
+        category=category
+    )
+
+    registrar_fallback(
+        result,
+        dia=today,
         category=category
     )
 
@@ -45,11 +55,12 @@ def messages(request):
     }.get(result.kind, 200)
 
     return JsonResponse(
-    result.public(),
-    status=status_code,
-    content_type="application/json; charset=utf-8",
-    json_dumps_params={"ensure_ascii": False}
-)
+        result.public(),
+        status=status_code,
+        content_type="application/json; charset=utf-8",
+        json_dumps_params={"ensure_ascii": False}
+    )
+
 
 @require_GET
 @ensure_csrf_cookie

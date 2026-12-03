@@ -148,3 +148,61 @@ class VariacaoPergunta(models.Model):
 
     def __str__(self):
         return f"{self.item_id} - {self.texto}"
+
+
+class DemandaNaoAtendida(models.Model):
+
+    MOTIVO_CHOICES = [
+        (
+            "no_eligible_candidate",
+            "Nenhuma resposta elegível"
+        ),
+        (
+            "low_confidence",
+            "Pergunta não reconhecida"
+        ),
+        (
+            "ambiguous",
+            "Pergunta ambígua"
+        ),
+    ]
+
+    dia = models.DateField()
+
+    categoria_codigo = models.CharField(
+        max_length=80,
+        blank=True,
+        default=""
+    )
+
+    motivo = models.CharField(
+        max_length=40,
+        choices=MOTIVO_CHOICES
+    )
+
+    quantidade = models.PositiveIntegerField(
+        default=1
+    )
+
+    class Meta:
+        verbose_name = "Demanda não atendida"
+        verbose_name_plural = "Demandas não atendidas"
+
+        ordering = ["-dia", "motivo"]
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=[
+                    "dia",
+                    "categoria_codigo",
+                    "motivo"
+                ],
+                name="unique_demanda_diaria"
+            )
+        ]
+
+    def __str__(self):
+        return (
+            f"{self.dia} - {self.motivo} "
+            f"({self.quantidade})"
+        )
