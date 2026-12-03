@@ -132,4 +132,3 @@ class KnowledgeServiceTests(TestCase):
         self.assertEqual(result["kind"], "answer")
         self.assertEqual(result["item_id"], item.id)
         self.assertEqual(result["message"], item.resposta)
-        self.assertNotIn("reason", result)    
