@@ -35,3 +35,22 @@ Thumbs.db
 # Cache Python
 __pycache__/
 *.pyc
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Ambiente virtual
+.venv/
+venv/
+
+# Arquivos Python
+__pycache__/
+*.pyc
+
+# Banco de dados local
+*.sqlite3
+
+# Logs
+*.log
