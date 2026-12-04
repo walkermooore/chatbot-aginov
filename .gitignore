@@ -22,3 +22,32 @@ htmlcov/
 # Operating systems
 .DS_Store
 Thumbs.db
+
+# Arquivos de log
+*.log
+
+# Ambiente virtual Python
+.venv/
+
+# Cache Python
+__pycache__/
+*.pyc
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Ambiente virtual
+.venv/
+venv/
+
+# Arquivos Python
+__pycache__/
+*.pyc
+
+# Banco de dados local
+*.sqlite3
+
+# Logs
+*.log

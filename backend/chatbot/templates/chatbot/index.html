@@ -1,0 +1,150 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Protótipo de assistente virtual informacional da AGINOV/UNEMAT.">
+
+    <title>Assistente Virtual | AGINOV/UNEMAT</title>
+
+    <link rel="stylesheet"
+          href="{% static 'chatbot/css/style.css' %}">
+
+    <script src="{% static 'chatbot/js/chatbot.js' %}"
+            defer></script>
+</head>
+
+<body>
+
+<div class="page-shell">
+
+    <header class="topbar">
+        <a href="/" class="brand">
+            <span class="brand-name">AGINOV</span>
+            <span class="brand-university">UNEMAT</span>
+        </a>
+
+        <span class="prototype-label">
+            Protótipo experimental
+        </span>
+    </header>
+
+    <main class="main-content">
+
+        <section class="intro">
+            <span class="eyebrow">Assistente virtual institucional</span>
+
+            <h1>Como podemos ajudar?</h1>
+
+            <p>
+                Tire suas dúvidas sobre a Agência de Inovação
+                da Universidade do Estado de Mato Grosso.
+            </p>
+
+            <div class="info-card">
+                <strong>Sobre este assistente</strong>
+                <p>
+                    Este é um protótipo desenvolvido em uma
+                    pesquisa de Iniciação Científica.
+                    Não substitui o atendimento oficial da AGINOV.
+                </p>
+            </div>
+        </section>
+
+        <section class="chat-card">
+
+            <div class="chat-header">
+                <div class="avatar">A</div>
+
+                <div class="chat-heading">
+                    <h2>Assistente AGINOV</h2>
+                    <span id="connection-status">
+                        Conectando ao serviço...
+                    </span>
+                </div>
+            </div>
+
+            <div
+                id="messages"
+                class="messages"
+                role="log"
+                aria-live="polite"
+                aria-label="Conversação com o assistente"
+            >
+                <div class="message message--assistant">
+                    <div class="message-bubble">
+                        Olá! Sou o assistente virtual experimental
+                        da AGINOV/UNEMAT.
+
+                        <br><br>
+
+                        Posso ajudar com informações institucionais
+                        disponíveis no protótipo.
+
+                        <br><br>
+
+                        Nossa base de conhecimento está em fase
+                        de validação. Quando não houver uma
+                        orientação aprovada, informarei que não
+                        encontrei uma resposta segura.
+                    </div>
+                </div>
+            </div>
+
+            <form id="chat-form" class="composer">
+
+                <label for="category">
+                    Categoria da dúvida
+                </label>
+
+                <select id="category" name="category">
+                    <option value="">Todas as categorias</option>
+                </select>
+
+                <label for="question">
+                    Digite sua pergunta
+                </label>
+
+                <textarea
+                    id="question"
+                    name="question"
+                    rows="2"
+                    maxlength="300"
+                    placeholder="Ex.: O que é a AGINOV?"
+                    required
+                ></textarea>
+
+                <div class="composer-footer">
+                    <span>Máximo de 300 caracteres</span>
+
+                    <button type="submit" id="send-button">
+                        Enviar pergunta
+                    </button>
+                </div>
+
+            </form>
+
+            <div class="privacy-note">
+                <strong>Privacidade:</strong>
+                não informe CPF, RG, senhas ou dados pessoais.
+                Evite compartilhar informações confidenciais.
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        Protótipo de pesquisa tecnológica aplicada
+        <br>
+        AGINOV / Universidade do Estado de Mato Grosso
+    </footer>
+
+</div>
+
+</body>
+</html>
