@@ -313,3 +313,74 @@ body {
 .message--assistant .message-bubble p:last-child {
     margin-bottom: 0;
 }
+
+
+
+/* =========================================
+   AVALIAÇÃO DAS RESPOSTAS
+========================================= */
+
+/* Organiza a mensagem verticalmente */
+.message {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.message--assistant {
+    align-items: flex-start;
+}
+
+.message--user {
+    align-items: flex-end;
+}
+
+/* Painel de avaliação abaixo da resposta */
+.message .feedback-panel {
+    display: block;
+    width: auto;
+    max-width: 85%;
+    margin-top: 10px;
+    padding: 10px 4px;
+    box-sizing: border-box;
+    color: #52616b;
+    font-size: 14px;
+}
+
+.feedback-question {
+    margin: 0 0 9px;
+    font-weight: 600;
+}
+
+.feedback-actions {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.feedback-button {
+    border: 1px solid #cbd9dd;
+    border-radius: 20px;
+    padding: 8px 16px;
+    background: #ffffff;
+    color: #286b78;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.feedback-button:hover:not(:disabled) {
+    background: #eaf3f5;
+}
+
+.feedback-button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.feedback-status {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #52616b;
+}

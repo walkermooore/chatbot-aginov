@@ -206,3 +206,34 @@ class DemandaNaoAtendida(models.Model):
             f"{self.dia} - {self.motivo} "
             f"({self.quantidade})"
         )
+
+
+class AvaliacaoResposta(models.Model):
+
+    TIPO_CHOICES = [
+        ("answer", "Resposta"),
+        ("fallback", "Orientação de fallback"),
+    ]
+
+    resposta_id = models.UUIDField(
+        unique=True,
+        editable=False,
+    )
+
+    dia = models.DateField()
+
+    tipo = models.CharField(
+        max_length=20,
+        choices=TIPO_CHOICES,
+    )
+
+    util = models.BooleanField()
+
+    class Meta:
+        verbose_name = "Avaliação de resposta"
+        verbose_name_plural = "Avaliações de respostas"
+        ordering = ["-dia", "-id"]
+
+    def __str__(self):
+        avaliacao = "Positiva" if self.util else "Negativa"
+        return f"{self.dia} - {avaliacao}"

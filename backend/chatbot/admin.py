@@ -7,6 +7,7 @@ from .models import (
     ItemConhecimento,
     VariacaoPergunta,
     DemandaNaoAtendida,
+    AvaliacaoResposta,
 )
 
 
@@ -144,6 +145,50 @@ class DemandaNaoAtendidaAdmin(admin.ModelAdmin):
     )
 
     def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+# Avaliações das respostas do chatbot
+@admin.register(AvaliacaoResposta)
+class AvaliacaoRespostaAdmin(admin.ModelAdmin):
+
+    list_display = (
+        "dia",
+        "tipo",
+        "util",
+        "resposta_id",
+    )
+
+    list_filter = (
+        "dia",
+        "tipo",
+        "util",
+    )
+
+    search_fields = (
+        "resposta_id",
+    )
+
+    date_hierarchy = "dia"
+
+    ordering = ("-dia", "-id")
+
+    readonly_fields = (
+        "resposta_id",
+        "dia",
+        "tipo",
+        "util",
+    )
+
+    list_per_page = 25
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
         return False
 
     def has_delete_permission(self, request, obj=None):
